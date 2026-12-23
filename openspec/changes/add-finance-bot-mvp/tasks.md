@@ -22,7 +22,7 @@
 
 ## 4. Canal WhatsApp e fluxo do primeiro comando
 
-- [ ] 4.1 Implementar carregamento e validação da configuração, incluindo falha fechada quando `OWNER_WHATSAPP_ID` estiver ausente ou inválido; verificar com testes unitários de configuração válida e inválida.
+- [x] 4.1 Implementar carregamento e validação da configuração, incluindo falha fechada quando `OWNER_WHATSAPP_ID` estiver ausente ou inválido; verificar com testes unitários de configuração válida e inválida.
 - [ ] 4.2 Implementar o cliente `whatsapp-web.js` com sessão persistente local, exibição de QR quando necessário e registro do listener de mensagens; verificar que o processo inicia, gera sessão local e não versiona os arquivos de sessão.
 - [ ] 4.3 Implementar a política de acesso e o filtro de conversa própria antes da execução dos handlers, aplicando o padrão restrito ao dono e exceções explícitas por comando, e ignorando silenciosamente remetentes não permitidos; verificar com testes unitários para comandos permitidos, mensagens de terceiros e mensagens fora da conversa consigo mesmo.
 - [ ] 4.4 Conectar inicialização do PostgreSQL, migrações, cliente WhatsApp, roteamento de comandos e encerramento gracioso em `src/index.js`; verificar com `npm start` em ambiente de teste que o bot inicializa e processa o comando de registro de despesa de ponta a ponta.

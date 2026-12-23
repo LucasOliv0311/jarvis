@@ -1,32 +1,33 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Projeto experimental de assistente pessoal via WhatsApp, iniciado com registro de despesas e ganhos.
+  A primeira versão usa JavaScript (Node.js), whatsapp-web.js e PostgreSQL, na conta pessoal do usuário na conversa consigo mesmo, sem conta exclusiva.
+  Comandos seguem o padrão !COMANDO ARGS e devem respeitar a skill .agents/skills/command-creation/SKILL.md.
+  O acesso é, por padrão, restrito ao OWNER_WHATSAPP_ID na conversa consigo mesmo; um comando pode permitir outros remetentes ou conversas somente quando sua especificação declarar essa política explicitamente.
+  Não implemente funcionalidades fora do escopo da mudança atual nem antecipe abstrações ou infraestrutura sem necessidade concreta.
+  Escreva os artefatos OpenSpec (proposta, especificações, design e tarefas) em português.
+  Funcionalidades relevantes devem percorrer proposta, especificação, planejamento/tarefas, implementação e arquivamento.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Declare explicitamente o que está fora de escopo.
+  specs:
+    - Declare a política de acesso de cada comando, incluindo remetentes e conversas permitidos.
+    - Descreva comportamento observável e cenários verificáveis, sem detalhes internos de implementação.
+  design:
+    - Prefira modularidade, separação de responsabilidades, simplicidade e manutenibilidade.
+    - Não introduza abstrações ou dependências sem necessidade concreta desta mudança.
+  tasks:
+    - Inclua em cada tarefa uma forma verificável de conclusão.
+    - Inclua verificação automatizada e smoke manual quando aplicável.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - Siga as skills do projeto aplicáveis em .agents/skills/.
+      - Só marque uma tarefa como concluída após verificar sua evidência de conclusão.
+  archive:
+    guidance:
+      - Verifique se as tarefas e a validação OpenSpec estão concluídas antes de arquivar.
+      - Resuma o resultado do arquivamento ao finalizar.

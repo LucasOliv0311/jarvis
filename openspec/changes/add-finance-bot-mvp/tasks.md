@@ -8,7 +8,7 @@
 
 ## 2. Persistência em PostgreSQL
 
-- [ ] 2.1 Criar a migração SQL inicial da tabela `financial_records` com `id`, `type`, `amount`, `occurred_on`, `description` e `created_at`, incluindo restrições de tipo, valor positivo e descrição não vazia; verificar a aplicação em banco de teste com `npm run db:migrate`.
+- [x] 2.1 Criar a migração SQL inicial da tabela `financial_records` com `id`, `type`, `amount`, `occurred_on`, `description` e `created_at`, incluindo restrições de tipo, valor positivo e descrição não vazia; verificar a aplicação em banco de teste com `npm run db:migrate`.
 - [ ] 2.2 Implementar o runner de migrações versionadas e verificar que reexecutar `npm run db:migrate` não reaplica migrações já registradas.
 - [ ] 2.3 Implementar configuração do pool PostgreSQL e a operação de inserção/leitura de registros financeiros com consultas parametrizadas; verificar com teste de integração que despesa e ganho são persistidos, distinguíveis e recuperados após nova conexão.
 - [ ] 2.4 Documentar no `README.md` as variáveis de banco e o comando de migração; verificar que os comandos documentados executam como descrito em um ambiente PostgreSQL de teste.

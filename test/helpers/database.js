@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
-import pg from 'pg';
+import { createPool } from '../../src/db/pool.js';
+import { runMigrations } from '../../src/db/migrate.js';
 
 let envLoaded = false;
 
@@ -23,5 +24,10 @@ export function getTestDatabaseConfig() {
 }
 
 export function createTestPool() {
-  return new pg.Pool(getTestDatabaseConfig());
+  return createPool(getTestDatabaseConfig());
+}
+
+export async function prepareTestDatabase(pool) {
+  await runMigrations(pool, { logger: { log() {} } });
+  await pool.query('TRUNCATE TABLE financial_records');
 }

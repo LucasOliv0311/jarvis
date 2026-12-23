@@ -27,6 +27,7 @@ operations:
     guidance:
       - Siga as skills do projeto aplicáveis em .agents/skills/.
       - Só marque uma tarefa como concluída após verificar sua evidência de conclusão.
+      - Ao concluir e verificar cada tarefa, atualize o checkbox em tasks.md, faça commit das alterações da tarefa e push para a branch atual antes de iniciar a próxima.
   archive:
     guidance:
       - Verifique se as tarefas e a validação OpenSpec estão concluídas antes de arquivar.

@@ -18,7 +18,7 @@
 - [x] 3.1 Implementar o parser e o registro de comandos conforme a skill `command-creation`, incluindo o comando de registro de despesa e o tratamento de comando desconhecido; verificar com testes unitários comandos com e sem argumentos, descrição com múltiplas palavras e entradas vazias.
 - [x] 3.2 Implementar validação e normalização dos argumentos do registro de despesa conforme a skill `command-creation`, garantindo valor positivo, data de calendário válida com uso de `BOT_TIMEZONE` quando aplicável e descrição não vazia; verificar com testes unitários casos válidos, valores zero/negativos/não numéricos, datas inválidas, descrição ausente e virada de ano.
 - [x] 3.3 Implementar o handler do comando de registro de despesa conectado à persistência e às respostas de sucesso/erro; verificar com testes unitários e de integração que comandos válidos criam registros, inválidos não persistem e falhas do banco retornam erro sem confirmar sucesso.
-- [ ] 3.4 Implementar respostas padronizadas de sucesso, erro de validação e comando desconhecido; verificar com testes unitários que cada cenário retorna a resposta esperada.
+- [x] 3.4 Implementar respostas padronizadas de sucesso, erro de validação e comando desconhecido; verificar com testes unitários que cada cenário retorna a resposta esperada.
 
 ## 4. Canal WhatsApp e fluxo do primeiro comando
 

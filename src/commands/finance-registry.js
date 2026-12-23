@@ -1,0 +1,21 @@
+import { createFinancialRecord } from '../db/financial-records.js';
+import { createFinancialCommand } from './financial-command.js';
+import { createCommandRegistry } from './registry.js';
+
+export function createFinanceCommandRegistry({
+  pool,
+  timeZone,
+  logger = console,
+}) {
+  const persistRecord = (record) => createFinancialRecord(pool, record);
+
+  return createCommandRegistry([
+    createFinancialCommand({
+      name: 'despesa',
+      type: 'expense',
+      timeZone,
+      persistRecord,
+      logger,
+    }),
+  ]);
+}

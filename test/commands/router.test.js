@@ -1,17 +1,33 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createExpenseCommand, parseExpenseArguments } from '../../src/commands/expense-command.js';
+import {
+  createFinancialCommand,
+  parseFinancialCommandArgs,
+} from '../../src/commands/financial-command.js';
 import { createCommandRegistry } from '../../src/commands/registry.js';
 import { createCommandRouter } from '../../src/commands/router.js';
+
+function createExpenseCommandStub(persistRecord) {
+  return createFinancialCommand({
+    name: 'despesa',
+    type: 'expense',
+    timeZone: 'UTC',
+    persistRecord,
+    logger: { error() {} },
+  });
+}
 
 test('encaminha comando de despesa com argumentos e descrição de múltiplas palavras', async () => {
   const received = [];
   const registry = createCommandRegistry([
-    createExpenseCommand({
-      async recordExpense(args) {
-        received.push(args);
-        return 'despesa recebida';
-      },
+    createExpenseCommandStub(async (record) => {
+      received.push(record);
+      return {
+        type: record.type,
+        amount: record.amount,
+        occurred_on: record.occurredOn,
+        description: record.description,
+      };
     }),
   ]);
   const router = createCommandRouter({ registry });
@@ -20,40 +36,40 @@ test('encaminha comando de despesa com argumentos e descrição de múltiplas pa
     '  !despesa 20,50 23/12/2026 açaí com granola  ',
   );
 
-  assert.equal(response, 'despesa recebida');
+  assert.equal(
+    response,
+    'Despesa registrada: R$ 20,50 em 23/12/2026 - açaí com granola.',
+  );
   assert.deepEqual(received, [
     {
-      amount: '20,50',
-      date: '23/12/2026',
+      type: 'expense',
+      amount: '20.50',
+      occurredOn: '2026-12-23',
       description: 'açaí com granola',
     },
   ]);
 });
 
-test('encaminha comando de despesa sem argumentos', async () => {
-  const received = [];
+test('encaminha comando de despesa sem argumentos para erro de validação', async () => {
+  let persisted = false;
   const registry = createCommandRegistry([
-    createExpenseCommand({
-      async recordExpense(args) {
-        received.push(args);
-        return 'args inválidos';
-      },
+    createExpenseCommandStub(async () => {
+      persisted = true;
     }),
   ]);
   const router = createCommandRouter({ registry });
 
-  assert.equal(await router.route('!despesa'), 'args inválidos');
-  assert.deepEqual(received, [
-    { amount: '', date: '', description: '' },
-  ]);
+  assert.equal(
+    await router.route('!despesa'),
+    'Erro: valor inválido. Informe um número positivo com até duas casas decimais.',
+  );
+  assert.equal(persisted, false);
 });
 
 test('ignora mensagens comuns e responde a comando desconhecido', async () => {
   const registry = createCommandRegistry([
-    createExpenseCommand({
-      async recordExpense() {
-        throw new Error('não deveria ser chamado');
-      },
+    createExpenseCommandStub(async () => {
+      throw new Error('não deveria ser chamado');
     }),
   ]);
   const router = createCommandRouter({ registry });
@@ -76,12 +92,12 @@ test('rejeita comandos duplicados no registro', () => {
 });
 
 test('extrai argumentos de despesa sem confundir descrição ausente com texto vazio', () => {
-  assert.deepEqual(parseExpenseArguments('20 23/12 açaí com granola'), {
+  assert.deepEqual(parseFinancialCommandArgs('20 23/12 açaí com granola'), {
     amount: '20',
     date: '23/12',
     description: 'açaí com granola',
   });
-  assert.deepEqual(parseExpenseArguments('20 23/12'), {
+  assert.deepEqual(parseFinancialCommandArgs('20 23/12'), {
     amount: '20',
     date: '23/12',
     description: '',

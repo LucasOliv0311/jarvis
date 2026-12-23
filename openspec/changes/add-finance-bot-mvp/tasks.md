@@ -36,7 +36,7 @@
 
 - [x] 6.1 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
 - [ ] 6.2 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: registro válido de despesa e ganho, erro para comando inválido, resposta para comando desconhecido, silêncio para mensagem de outro remetente e persistência após reinício.
-- [ ] 6.3 Executar `openspec validate add-finance-bot-mvp --strict` e verificar que a mudança é válida sem erros ou avisos.
+- [x] 6.3 Executar `openspec validate add-finance-bot-mvp --strict` e verificar que a mudança é válida sem erros ou avisos.
 
 ## Workflow follow-up
 

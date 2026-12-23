@@ -17,5 +17,12 @@ export function createFinanceCommandRegistry({
       persistRecord,
       logger,
     }),
+    createFinancialCommand({
+      name: 'ganho',
+      type: 'income',
+      timeZone,
+      persistRecord,
+      logger,
+    }),
   ]);
 }

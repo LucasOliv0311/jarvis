@@ -30,7 +30,7 @@
 
 ## 5. Segundo comando: registro de ganho
 
-- [ ] 5.1 Implementar o comando de registro de ganho usando os componentes de parsing, validação e persistência já existentes; verificar com testes unitários e de integração que o ganho é registrado, distinguido de despesa e que erros não persistem dados.
+- [x] 5.1 Implementar o comando de registro de ganho usando os componentes de parsing, validação e persistência já existentes; verificar com testes unitários e de integração que o ganho é registrado, distinguido de despesa e que erros não persistem dados.
 
 ## 6. Verificação de integração
 

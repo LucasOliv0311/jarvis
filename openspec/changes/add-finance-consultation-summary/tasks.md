@@ -22,7 +22,7 @@
 
 - [x] 4.1 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
 - [x] 4.2 Executar `openspec validate add-finance-consultation-summary --strict` e verificar que a mudança é válida sem erros ou avisos.
-- [ ] 4.3 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: resumo do mês atual, mês específico, filtros ganho/despesa/saldo, período inválido, filtro inválido e silêncio para remetente não autorizado.
+- [x] 4.3 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: resumo do mês atual, mês específico, filtros ganho/despesa/saldo, período inválido, filtro inválido e silêncio para remetente não autorizado.
 
 ## Workflow follow-up
 

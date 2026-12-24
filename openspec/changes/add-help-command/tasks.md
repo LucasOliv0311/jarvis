@@ -14,9 +14,9 @@
 
 ## 3. Documentação e verificações
 
-- [ ] 3.1 Atualizar o README com `!ajuda`, `!ajuda <comando>` e exemplos de detalhamento; verificar que os exemplos correspondem às respostas implementadas.
-- [ ] 3.2 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
-- [ ] 3.3 Executar `openspec validate add-help-command --strict` e verificar que a change é válida sem erros ou avisos.
+- [x] 3.1 Atualizar o README com `!ajuda`, `!ajuda <comando>` e exemplos de detalhamento; verificar que os exemplos correspondem às respostas implementadas.
+- [x] 3.2 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
+- [x] 3.3 Executar `openspec validate add-help-command --strict` e verificar que a change é válida sem erros ou avisos.
 - [ ] 3.4 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: ajuda geral, detalhe de cada comando, nome desconhecido, argumentos extras e silêncio para terceiro.
 
 ## Workflow follow-up

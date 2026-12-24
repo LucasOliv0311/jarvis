@@ -29,5 +29,5 @@ export function createTestPool() {
 
 export async function prepareTestDatabase(pool) {
   await runMigrations(pool, { logger: { log() {} } });
-  await pool.query('TRUNCATE TABLE financial_records');
+  await pool.query('TRUNCATE TABLE scheduled_reminders, financial_records RESTART IDENTITY CASCADE');
 }

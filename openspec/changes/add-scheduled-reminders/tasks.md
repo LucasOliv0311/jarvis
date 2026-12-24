@@ -9,9 +9,9 @@
 ## 2. Persistência PostgreSQL
 
 - [x] 2.1 Criar migração versionada da tabela de lembretes com ID numérico, mensagem, horário UTC, estado, contagem de tentativas e timestamps; verificar aplicação e rollback seguro em banco de teste.
-- [ ] 2.2 Implementar criação persistente do lembrete e retornar ID confirmado; verificar com teste de integração que o registro existe com horário UTC correto e mensagem preservada.
-- [ ] 2.3 Implementar listagem de lembretes pendentes ordenada por próximo horário e cancelamento por ID; verificar integração com cancelamento válido, ID inexistente e ID já encerrado.
-- [ ] 2.4 Implementar reserva transacional de lembrete vencido e mudança de estado após envio/falha; verificar concorrência simulada impedindo duas entregas do mesmo lembrete.
+- [x] 2.2 Implementar criação persistente do lembrete e retornar ID confirmado; verificar com teste de integração que o registro existe com horário UTC correto e mensagem preservada.
+- [x] 2.3 Implementar listagem de lembretes pendentes ordenada por próximo horário e cancelamento por ID; verificar integração com cancelamento válido, ID inexistente e ID já encerrado.
+- [x] 2.4 Implementar reserva transacional de lembrete vencido e mudança de estado após envio/falha; verificar concorrência simulada impedindo duas entregas do mesmo lembrete.
 
 ## 3. Execução agendada
 

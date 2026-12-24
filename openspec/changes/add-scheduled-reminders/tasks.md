@@ -15,11 +15,11 @@
 
 ## 3. Execução agendada
 
-- [ ] 3.1 Implementar worker simples com polling controlável e processamento de vencimentos no startup e em ciclos ativos; verificar com relógio controlado que vencidos são encontrados e futuros não são enviados.
-- [ ] 3.2 Implementar entrega no WhatsApp pela conversa consigo mesmo e marcar enviado somente após sucesso; verificar com cliente fake que sucesso confirma envio e falha não confirma.
-- [ ] 3.3 Implementar retries limitados e estado falhou após esgotar tentativas; verificar contagem persistida e ausência de loop infinito.
-- [ ] 3.4 Implementar recuperação de lembretes pendentes e reservados após reinício; verificar integração que execução perdida é processada sem duplicidade.
-- [ ] 3.5 Integrar worker ao startup e encerramento gracioso do processo; verificar que shutdown para polling e não inicia nova entrega concorrente.
+- [x] 3.1 Implementar worker simples com polling controlável e processamento de vencimentos no startup e em ciclos ativos; verificar com relógio controlado que vencidos são encontrados e futuros não são enviados.
+- [x] 3.2 Implementar entrega no WhatsApp pela conversa consigo mesmo e marcar enviado somente após sucesso; verificar com cliente fake que sucesso confirma envio e falha não confirma.
+- [x] 3.3 Implementar retries limitados e estado falhou após esgotar tentativas; verificar contagem persistida e ausência de loop infinito.
+- [x] 3.4 Implementar recuperação de lembretes pendentes e reservados após reinício; verificar integração que execução perdida é processada sem duplicidade.
+- [x] 3.5 Integrar worker ao startup e encerramento gracioso do processo; verificar que shutdown para polling e não inicia nova entrega concorrente.
 
 ## 4. Comandos WhatsApp
 

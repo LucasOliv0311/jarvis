@@ -58,6 +58,7 @@ test('inicializa migrações, WhatsApp e processa despesa de ponta a ponta', asy
   };
 
   try {
+    await pool.query('DROP TABLE IF EXISTS scheduled_reminders');
     await pool.query('DROP TABLE IF EXISTS financial_records');
     await pool.query('DROP TABLE IF EXISTS schema_migrations');
 
@@ -119,6 +120,48 @@ test('inicializa migrações, WhatsApp e processa despesa de ponta a ponta', asy
     await app.stop();
     assert.equal(state.client.destroyCalls, 1);
     await assert.rejects(() => pool.query('SELECT 1'));
+  } finally {
+    await pool.end().catch(() => {});
+  }
+});
+
+test('inicia worker de lembretes após autenticação e o encerra no shutdown', async () => {
+  const pool = createTestPool();
+  const { state, factory } = createFakeWhatsAppClientFactory();
+  let workerStarted = false;
+  let workerStopped = false;
+  let sentMessage = null;
+
+  const app = createApp({
+    config: {
+      db: {},
+      ownerWhatsAppId: OWNER,
+      botTimezone: 'America/Sao_Paulo',
+      whatsappSessionPath: '.sessao-teste',
+    },
+    pool,
+    logger: { log() {}, error() {} },
+    createWhatsAppClientFn: factory,
+    resolveAuthenticatedAccountIdsFn: async () => [OWNER],
+    createReminderWorkerFn(options) {
+      sentMessage = typeof options.sendReminder === 'function' ? 'configured' : null;
+      return {
+        start() {
+          workerStarted = true;
+        },
+        async stop() {
+          workerStopped = true;
+        },
+      };
+    },
+  });
+
+  try {
+    await app.start();
+    assert.equal(workerStarted, true);
+    assert.equal(sentMessage, 'configured');
+    await app.stop();
+    assert.equal(workerStopped, true);
   } finally {
     await pool.end().catch(() => {});
   }

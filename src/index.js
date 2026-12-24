@@ -10,6 +10,7 @@ import {
   createWhatsAppClient,
   resolveAuthenticatedAccountIds,
 } from './whatsapp/client.js';
+import { createReminderWorker } from './reminders/worker.js';
 
 export function createApp({
   config,
@@ -17,9 +18,11 @@ export function createApp({
   pool = createPool(config.db),
   createWhatsAppClientFn = createWhatsAppClient,
   resolveAuthenticatedAccountIdsFn = resolveAuthenticatedAccountIds,
+  createReminderWorkerFn = createReminderWorker,
 }) {
   let client = null;
   let authenticatedAccountIds = [];
+  let reminderWorker = null;
   const registry = createFinanceCommandRegistry({
     pool,
     timeZone: config.botTimezone,
@@ -48,6 +51,12 @@ export function createApp({
     stopped = true;
 
     try {
+      await reminderWorker?.stop();
+    } catch (error) {
+      logger.error(`Falha ao encerrar worker de lembretes: ${error?.message ?? error}`);
+    }
+
+    try {
       await client?.destroy();
     } catch (error) {
       logger.error(`Falha ao encerrar cliente WhatsApp: ${error?.message ?? error}`);
@@ -72,6 +81,15 @@ export function createApp({
         logger.error(
           'Conta autenticada do WhatsApp não corresponde a OWNER_WHATSAPP_ID; comandos serão ignorados.',
         );
+      } else {
+        reminderWorker = createReminderWorkerFn({
+          pool,
+          logger,
+          sendReminder: async (message) => {
+            await client.sendMessage(config.ownerWhatsAppId, message);
+          },
+        });
+        reminderWorker.start();
       }
     } catch (error) {
       await stop();

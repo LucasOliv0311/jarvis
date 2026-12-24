@@ -85,3 +85,19 @@ export function formatInvalidSummaryArgumentsResponse() {
 export function formatSummaryQueryErrorResponse() {
   return 'Erro: não foi possível consultar o resumo. Tente novamente.';
 }
+
+export function formatHelpCommandList(commandLines) {
+  return `Comandos disponíveis:\n${commandLines.join('\n')}`;
+}
+
+export function formatHelpCommandDetails(command) {
+  return `${command.syntax}\n${command.description}`;
+}
+
+export function formatHelpCommandNotFoundResponse(commandName) {
+  return `Erro: comando '${commandName}' não encontrado. Use !ajuda para listar os comandos.`;
+}
+
+export function formatHelpArgumentsErrorResponse() {
+  return 'Erro: argumentos inválidos. Use !ajuda [comando].';
+}

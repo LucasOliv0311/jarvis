@@ -140,6 +140,108 @@ test('respeita exceção explícita de acesso por comando', async () => {
   assert.deepEqual(replies, ['Resposta do comando']);
 });
 
+test('aplica a política owner-only ao comando ajuda', async () => {
+  const OWNER_LID = '60060940107990@lid';
+  const { handler, message, routedTexts, replies } = createContext({
+    authenticatedAccountIds: [OWNER, OWNER_LID],
+    messageOverrides: {
+      fromMe: true,
+      from: OWNER,
+      to: OWNER_LID,
+      author: OWNER_LID,
+      body: '!ajuda despesa',
+    },
+  });
+
+  await handler(message);
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+  assert.deepEqual(replies, ['Resposta do comando']);
+
+  const thirdParty = createContext({
+    messageOverrides: {
+      fromMe: false,
+      from: OTHER,
+      to: OWNER,
+      author: OTHER,
+      body: '!ajuda',
+    },
+  });
+  await thirdParty.handler(thirdParty.message);
+  assert.deepEqual(thirdParty.routedTexts, []);
+  assert.deepEqual(thirdParty.replies, []);
+});
+
+test('não processa respostas do próprio bot como novos comandos', async () => {
+  const sent = [];
+  const routedTexts = [];
+  const router = {
+    async route(text) {
+      routedTexts.push(text);
+      return '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.';
+    },
+  };
+  const handler = createMessageHandler({
+    router,
+    ownerWhatsAppId: OWNER,
+    getAuthenticatedAccountIds: () => [OWNER],
+  });
+
+  await handler({
+    fromMe: true,
+    from: OWNER,
+    to: OWNER,
+    body: '!ajuda despesa',
+    async reply(response) {
+      sent.push(response);
+      return { id: { _serialized: 'reply-id' } };
+    },
+  });
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+  assert.deepEqual(sent, ['!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.']);
+
+  await handler({
+    fromMe: true,
+    from: OWNER,
+    to: OWNER,
+    id: { _serialized: 'reply-id' },
+    body: '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.',
+  });
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+});
+
+test('ignora corpos de ajuda enviados pelo próprio bot mesmo com sintaxe de comando', async () => {
+  let routedCount = 0;
+  const handler = createMessageHandler({
+    router: {
+      async route() {
+        routedCount += 1;
+        return null;
+      },
+    },
+    ownerWhatsAppId: OWNER,
+    getAuthenticatedAccountIds: () => [OWNER],
+  });
+
+  for (const body of [
+    '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.',
+    '!ganho <valor> <data> <descrição>\nRegistra um ganho financeiro.',
+    '!resumo [MM/AAAA] [ganho|despesa|saldo]\nMostra os totais financeiros.',
+    '!ajuda [comando]\nLista os comandos ou mostra detalhes.',
+  ]) {
+    await handler({
+      fromMe: true,
+      from: OWNER,
+      to: OWNER,
+      body,
+    });
+  }
+
+  assert.equal(routedCount, 0);
+});
+
 test('não envia resposta quando o roteador retorna null', async () => {
   const { handler, message, replies } = createContext({
     routerResponse: null,

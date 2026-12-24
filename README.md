@@ -149,6 +149,27 @@ Envie os comandos na conversa do seu próprio número consigo mesmo. A mensagem 
 
   Períodos fora de `MM/AAAA`, meses inexistentes e filtros diferentes de `ganho`, `despesa` ou `saldo` recebem uma resposta de erro e não consultam o banco.
 
+- **Listar comandos:** `!ajuda`
+
+  Lista os comandos disponíveis e uma breve descrição de cada um:
+
+  ```text
+  !ajuda
+  ```
+
+- **Ver detalhes de um comando:** `!ajuda <comando>`
+
+  Informe o nome do comando sem a marca `!`:
+
+  ```text
+  !ajuda despesa
+  !ajuda ganho
+  !ajuda resumo
+  !ajuda ajuda
+  ```
+
+  A resposta mostra a sintaxe, os argumentos esperados e uma breve descrição do comando. Nomes desconhecidos recebem uma mensagem de erro e mais de um argumento não é aceito.
+
 ## Testes
 
 Os testes de integração usam um banco PostgreSQL dedicado, derivado de `PGDATABASE` com o sufixo `_test` (por padrão, `jarvis_test`). Crie esse banco uma vez, por exemplo:

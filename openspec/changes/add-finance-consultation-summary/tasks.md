@@ -16,7 +16,7 @@
 
 - [x] 3.1 Implementar o handler `resumo` reutilizando o registry e o pool existentes, respeitando a política padrão de dono na conversa consigo mesmo; verificar com testes unitários que dono válido processa o comando e terceiros/conversas externas são ignorados.
 - [x] 3.2 Registrar `resumo` no registro de comandos financeiros e conectar a agregação PostgreSQL; verificar com testes unitários e de integração que os comandos completo e filtrado chamam a consulta correta e respondem na conversa.
-- [ ] 3.3 Atualizar `README.md` com a sintaxe `!resumo [MM/AAAA] [ganho|despesa|saldo]`, exemplos completos e filtrados e explicação de mês atual; verificar que os exemplos correspondem às respostas implementadas.
+- [x] 3.3 Atualizar `README.md` com a sintaxe `!resumo [MM/AAAA] [ganho|despesa|saldo]`, exemplos completos e filtrados e explicação de mês atual; verificar que os exemplos correspondem às respostas implementadas.
 
 ## 4. Verificação de integração
 

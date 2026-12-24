@@ -110,6 +110,45 @@ Envie os comandos na conversa do seu próprio número consigo mesmo. A mensagem 
 
   Valem as mesmas regras de valor, data e descrição da despesa. O ganho é persistido separadamente com tipo `income` e confirmado com a resposta `Ganho registrado: ...`.
 
+- **Consultar resumo mensal:** `!resumo [MM/AAAA] [ganho|despesa|saldo]`
+
+  Sem argumentos, consulta o mês atual no fuso `BOT_TIMEZONE`:
+
+  ```text
+  !resumo
+  ```
+
+  Resposta completa:
+
+  ```text
+  Resumo de dezembro/2026:
+  Ganhos: R$ 1.500,00
+  Despesas: R$ 600,00
+  Saldo: R$ 900,00
+  ```
+
+  Para consultar outro mês, informe `MM/AAAA`:
+
+  ```text
+  !resumo 12/2026
+  ```
+
+  O segundo argumento opcional pode ser `ganho`, `despesa` ou `saldo` em minúsculo. Ele faz o bot responder apenas o total solicitado:
+
+  ```text
+  !resumo 12/2026 ganho
+  !resumo 12/2026 despesa
+  !resumo 12/2026 saldo
+  ```
+
+  O filtro também pode ser usado sem período e será aplicado ao mês atual:
+
+  ```text
+  !resumo ganho
+  ```
+
+  Períodos fora de `MM/AAAA`, meses inexistentes e filtros diferentes de `ganho`, `despesa` ou `saldo` recebem uma resposta de erro e não consultam o banco.
+
 ## Testes
 
 Os testes de integração usam um banco PostgreSQL dedicado, derivado de `PGDATABASE` com o sufixo `_test` (por padrão, `jarvis_test`). Crie esse banco uma vez, por exemplo:

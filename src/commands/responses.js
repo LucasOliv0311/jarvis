@@ -30,3 +30,58 @@ export function formatPersistenceErrorResponse() {
 export function formatUnknownCommandResponse() {
   return 'Comando não reconhecido.';
 }
+
+const MONTH_NAMES = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+function formatCurrency(value) {
+  const [integerPart, fractionPart = '00'] = String(value ?? '0').split('.');
+  const normalizedInteger = integerPart.replace(/^0+(?=\d)/, '') || '0';
+  const groupedInteger = normalizedInteger.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const normalizedFraction = `${fractionPart}00`.slice(0, 2);
+  return `R$ ${groupedInteger},${normalizedFraction}`;
+}
+
+export function formatSummaryResponse({ year, month, income, expense, balance, filter = null }) {
+  const header = `Resumo de ${MONTH_NAMES[month - 1]}/${year}:`;
+
+  if (filter === 'ganho') {
+    return `${header}\nGanhos: ${formatCurrency(income)}`;
+  }
+  if (filter === 'despesa') {
+    return `${header}\nDespesas: ${formatCurrency(expense)}`;
+  }
+  if (filter === 'saldo') {
+    return `${header}\nSaldo: ${formatCurrency(balance)}`;
+  }
+
+  return `${header}\nGanhos: ${formatCurrency(income)}\nDespesas: ${formatCurrency(expense)}\nSaldo: ${formatCurrency(balance)}`;
+}
+
+export function formatInvalidPeriodResponse() {
+  return 'Erro: período inválido. Use MM/AAAA.';
+}
+
+export function formatInvalidFilterResponse() {
+  return 'Erro: filtro inválido. Use ganho, despesa ou saldo.';
+}
+
+export function formatInvalidSummaryArgumentsResponse() {
+  return 'Erro: argumentos inválidos. Use !resumo [MM/AAAA] [ganho|despesa|saldo].';
+}
+
+export function formatSummaryQueryErrorResponse() {
+  return 'Erro: não foi possível consultar o resumo. Tente novamente.';
+}

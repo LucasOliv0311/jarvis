@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   createFinancialRecord,
   getFinancialRecordById,
+  getMonthlyFinancialSummary,
   listFinancialRecords,
 } from '../../src/db/financial-records.js';
 import { createTestPool, prepareTestDatabase } from '../helpers/database.js';
@@ -61,6 +62,81 @@ test('persiste despesa e ganho e recupera registros após nova conexão', async 
   } finally {
     await secondPool.end();
   }
+});
+
+test('calcula resumo mensal sem ponto flutuante e ignora meses fora do período', async () => {
+  const pool = createTestPool();
+
+  try {
+    await prepareTestDatabase(pool);
+
+    await createFinancialRecord(pool, {
+      type: 'income',
+      amount: '1500.00',
+      occurredOn: '2026-12-01',
+      description: 'salário',
+    });
+    await createFinancialRecord(pool, {
+      type: 'income',
+      amount: '300.50',
+      occurredOn: '2026-12-31',
+      description: 'freela',
+    });
+    await createFinancialRecord(pool, {
+      type: 'expense',
+      amount: '600.25',
+      occurredOn: '2026-12-15',
+      description: 'contas',
+    });
+    await createFinancialRecord(pool, {
+      type: 'income',
+      amount: '9999.00',
+      occurredOn: '2026-11-30',
+      description: 'fora do mês',
+    });
+
+    assert.deepEqual(
+      await getMonthlyFinancialSummary(pool, { year: 2026, month: 12 }),
+      {
+        income: '1800.50',
+        expense: '600.25',
+        balance: '1200.25',
+      },
+    );
+
+    assert.deepEqual(
+      await getMonthlyFinancialSummary(pool, { year: 2026, month: 11 }),
+      {
+        income: '9999.00',
+        expense: '0.00',
+        balance: '9999.00',
+      },
+    );
+
+    assert.deepEqual(
+      await getMonthlyFinancialSummary(pool, { year: 2027, month: 1 }),
+      {
+        income: '0.00',
+        expense: '0.00',
+        balance: '0.00',
+      },
+    );
+  } finally {
+    await pool.end();
+  }
+});
+
+test('propaga falha da consulta mensal sem mascarar ou transformar o erro', async () => {
+  const pool = {
+    async query() {
+      throw new Error('detalhe sensível do PostgreSQL');
+    },
+  };
+
+  await assert.rejects(
+    getMonthlyFinancialSummary(pool, { year: 2026, month: 12 }),
+    /detalhe sensível do PostgreSQL/,
+  );
 });
 
 test('respeita restrições de tipo e valor no banco', async () => {

@@ -105,6 +105,15 @@ test('calcula resumo mensal sem ponto flutuante e ignora meses fora do período'
     );
 
     assert.deepEqual(
+      await getMonthlyFinancialSummary(pool, { year: 2026, month: 11 }),
+      {
+        income: '9999.00',
+        expense: '0.00',
+        balance: '9999.00',
+      },
+    );
+
+    assert.deepEqual(
       await getMonthlyFinancialSummary(pool, { year: 2027, month: 1 }),
       {
         income: '0.00',
@@ -115,6 +124,19 @@ test('calcula resumo mensal sem ponto flutuante e ignora meses fora do período'
   } finally {
     await pool.end();
   }
+});
+
+test('propaga falha da consulta mensal sem mascarar ou transformar o erro', async () => {
+  const pool = {
+    async query() {
+      throw new Error('detalhe sensível do PostgreSQL');
+    },
+  };
+
+  await assert.rejects(
+    getMonthlyFinancialSummary(pool, { year: 2026, month: 12 }),
+    /detalhe sensível do PostgreSQL/,
+  );
 });
 
 test('respeita restrições de tipo e valor no banco', async () => {

@@ -23,3 +23,7 @@
 ## Architectural principles
 - Favor modularity, separation of responsibilities, maintainability, and simplicity.
 - Avoid anticipating abstractions or adding complexity before there is an actual need for them.
+
+## Git workflow
+- After completing and verifying each task in `tasks.md`, mark its checkbox and commit the task's changes (including the checkbox update), then push to the current branch before starting the next task.
+- Never commit `.env`, credentials, or WhatsApp session files.

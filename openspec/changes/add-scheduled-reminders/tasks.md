@@ -23,10 +23,10 @@
 
 ## 4. Comandos WhatsApp
 
-- [ ] 4.1 Implementar `!lembrete` no registry owner-only; verificar unitariamente parsing válido, horário padrão, erro de argumento e ausência de persistência em falha.
-- [ ] 4.2 Implementar `!lembretes` no registry owner-only; verificar unitariamente listagem vazia, ordenação e descrição dos IDs pendentes.
-- [ ] 4.3 Implementar `!cancelarlembrete <id>` no registry owner-only; verificar unitariamente cancelamento válido e erros para ID inválido/encerrado.
-- [ ] 4.4 Atualizar catálogo de ajuda e README com sintaxe, horário padrão, listagem, cancelamento e exemplos; verificar que os exemplos correspondem às respostas implementadas.
+- [x] 4.1 Implementar `!lembrete` no registry owner-only; verificar unitariamente parsing válido, horário padrão, erro de argumento e ausência de persistência em falha.
+- [x] 4.2 Implementar `!lembretes` no registry owner-only; verificar unitariamente listagem vazia, ordenação e descrição dos IDs pendentes.
+- [x] 4.3 Implementar `!cancelarlembrete <id>` no registry owner-only; verificar unitariamente cancelamento válido e erros para ID inválido/encerrado.
+- [x] 4.4 Atualizar catálogo de ajuda e README com sintaxe, horário padrão, listagem, cancelamento e exemplos; verificar que os exemplos correspondem às respostas implementadas.
 
 ## 5. Verificação de integração
 

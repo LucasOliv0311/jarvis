@@ -170,6 +170,37 @@ Envie os comandos na conversa do seu próprio número consigo mesmo. A mensagem 
 
   A resposta mostra a sintaxe, os argumentos esperados e uma breve descrição do comando. Nomes desconhecidos recebem uma mensagem de erro e mais de um argumento não é aceito.
 
+- **Criar lembrete:** `!lembrete <DD/MM|DD/MM/AAAA> [HH:MM] <mensagem>`
+
+  Quando a hora é omitida, o lembrete é criado às `09:00` no fuso `BOT_TIMEZONE`. A data pode conter ou omitir o ano:
+
+  ```text
+  !lembrete 25/12 natal
+  !lembrete 25/12/2026 14:30 enviar relatório
+  ```
+
+  A resposta inclui o ID do lembrete:
+
+  ```text
+  Lembrete criado #1 para 25/12/2026 às 09:00 - natal.
+  ```
+
+- **Listar lembretes pendentes:** `!lembretes`
+
+  ```text
+  !lembretes
+  ```
+
+  A resposta lista o ID, data, hora e mensagem de cada lembrete pendente.
+
+- **Cancelar lembrete:** `!cancelarlembrete <id>`
+
+  ```text
+  !cancelarlembrete 1
+  ```
+
+  O ID deve corresponder a um lembrete pendente. Lembretes já enviados ou cancelados não podem ser cancelados novamente.
+
 ## Testes
 
 Os testes de integração usam um banco PostgreSQL dedicado, derivado de `PGDATABASE` com o sufixo `_test` (por padrão, `jarvis_test`). Crie esse banco uma vez, por exemplo:

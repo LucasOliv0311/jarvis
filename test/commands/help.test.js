@@ -17,7 +17,7 @@ import {
 test('catálogo contém todos os comandos disponíveis', () => {
   assert.deepEqual(
     COMMAND_HELP.map((command) => command.name),
-    ['despesa', 'ganho', 'resumo', 'ajuda'],
+    ['despesa', 'ganho', 'resumo', 'ajuda', 'lembrete', 'lembretes', 'cancelarlembrete'],
   );
 
   const list = formatCommandHelpList();

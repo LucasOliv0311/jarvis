@@ -19,6 +19,21 @@ export const COMMAND_HELP = Object.freeze([
     syntax: '!ajuda [comando]',
     description: 'Lista os comandos ou mostra detalhes de um comando específico.',
   }),
+  Object.freeze({
+    name: 'lembrete',
+    syntax: '!lembrete <DD/MM|DD/MM/AAAA> [HH:MM] <mensagem>',
+    description: 'Cria um lembrete único; sem hora usa 09:00.',
+  }),
+  Object.freeze({
+    name: 'lembretes',
+    syntax: '!lembretes',
+    description: 'Lista os lembretes pendentes.',
+  }),
+  Object.freeze({
+    name: 'cancelarlembrete',
+    syntax: '!cancelarlembrete <id>',
+    description: 'Cancela um lembrete pendente pelo ID.',
+  }),
 ]);
 
 export function normalizeHelpCommandName(rawName) {

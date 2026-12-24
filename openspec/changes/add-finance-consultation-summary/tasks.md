@@ -4,7 +4,7 @@
 
 - [x] 1.1 Implementar parsing de `!resumo [MM/AAAA] [ganho|despesa|saldo]`, considerando o mês atual quando o período é omitido e o filtro opcional em minúsculo; verificar com testes unitários todas as formas válidas e argumentos extras.
 - [x] 1.2 Implementar validação de período `MM/AAAA` e filtro permitido, sem aceitar meses inexistentes ou filtros em outro formato; verificar com testes unitários períodos válidos, meses inválidos, anos inválidos e filtros inválidos.
-- [ ] 1.3 Implementar respostas padronizadas para resumo completo, resumo filtrado, período inválido e filtro inválido; verificar com testes unitários os valores formatados em reais e o nome completo do mês.
+- [x] 1.3 Implementar respostas padronizadas para resumo completo, resumo filtrado, período inválido e filtro inválido; verificar com testes unitários os valores formatados em reais e o nome completo do mês.
 
 ## 2. Consulta agregada PostgreSQL
 

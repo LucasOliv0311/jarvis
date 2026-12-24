@@ -4,6 +4,8 @@ import {
   getMonthName,
   parseSummaryArguments,
   resolveSummaryPeriod,
+  validateSummaryFilter,
+  validateSummaryPeriod,
 } from '../../src/commands/summary-parser.js';
 
 const NOW = new Date('2026-12-23T12:00:00.000Z');
@@ -59,6 +61,38 @@ test('resolve o mês atual no fuso e valida período MM/AAAA', () => {
   assert.equal(resolveSummaryPeriod('13/2026'), null);
   assert.equal(resolveSummaryPeriod('12/0000'), null);
   assert.equal(resolveSummaryPeriod('dezembro/2026'), null);
+});
+
+test('valida período MM/AAAA e meses inexistentes', () => {
+  assert.deepEqual(validateSummaryPeriod('12/2026'), {
+    ok: true,
+    period: { month: 12, year: 2026 },
+  });
+  assert.deepEqual(validateSummaryPeriod('1/2026'), {
+    ok: true,
+    period: { month: 1, year: 2026 },
+  });
+
+  for (const period of ['13/2026', '00/2026', '12/0000', 'dezembro/2026', '12/26']) {
+    assert.deepEqual(validateSummaryPeriod(period), {
+      ok: false,
+      error: 'INVALID_PERIOD',
+    });
+  }
+});
+
+test('valida e normaliza os filtros permitidos', () => {
+  assert.deepEqual(validateSummaryFilter(null), { ok: true, filter: null });
+  assert.deepEqual(validateSummaryFilter('GANHO'), { ok: true, filter: 'ganho' });
+  assert.deepEqual(validateSummaryFilter(' despesa '), { ok: true, filter: 'despesa' });
+  assert.deepEqual(validateSummaryFilter('saldo'), { ok: true, filter: 'saldo' });
+
+  for (const filter of ['lucro', 'total', 'ganhos', '']) {
+    assert.deepEqual(validateSummaryFilter(filter), {
+      ok: false,
+      error: 'INVALID_FILTER',
+    });
+  }
 });
 
 test('retorna nome completo do mês', () => {

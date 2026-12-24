@@ -8,15 +8,66 @@ export function createMessageHandler({
   getAuthenticatedAccountIds,
   accessPolicies = {},
 }) {
-  let botReplyIds = new Set();
+  const botReplyIds = new Set();
+  const botResponseBodies = new Set();
+  let ignoreNextFromMeWithText = false;
 
   return async function handleMessage(message) {
     const text = message?.body;
 
     if (message?.fromMe) {
       const messageId = message?.id?._serialized ?? message?.id?.$1 ?? null;
+      const quotedMessageId =
+        message?.quotedMsg?.id?._serialized ??
+        message?.quotedMsg?.id?.$1 ??
+        message?.quotedMsgKey?._serialized ??
+        message?.quotedMsgKey?.$1 ??
+        null;
+
+      if (quotedMessageId && botReplyIds.has(quotedMessageId)) {
+        return;
+      }
+
+      if (ignoreNextFromMeWithText) {
+        ignoreNextFromMeWithText = false;
+        if (typeof text === 'string' && text.trim()) {
+          return;
+        }
+      }
       if (messageId && botReplyIds.has(messageId)) {
         botReplyIds.delete(messageId);
+        return;
+      }
+
+      if (typeof text === 'string' && botResponseBodies.has(text)) {
+        return;
+      }
+
+      if (
+        typeof text === 'string' &&
+        /^!despesa <valor> <data> <descrição>/u.test(text)
+      ) {
+        return;
+      }
+
+      if (
+        typeof text === 'string' &&
+        /^!resumo \[MM\/AAAA\]/u.test(text)
+      ) {
+        return;
+      }
+
+      if (
+        typeof text === 'string' &&
+        /^!ganho <valor> <data> <descrição>/u.test(text)
+      ) {
+        return;
+      }
+
+      if (
+        typeof text === 'string' &&
+        /^!ajuda \[comando\]/u.test(text)
+      ) {
         return;
       }
 
@@ -70,6 +121,8 @@ export function createMessageHandler({
       if (replyId) {
         botReplyIds.add(replyId);
       }
+      botResponseBodies.add(response);
+      ignoreNextFromMeWithText = true;
     }
   };
 }

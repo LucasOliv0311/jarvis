@@ -212,6 +212,36 @@ test('não processa respostas do próprio bot como novos comandos', async () => 
   assert.deepEqual(routedTexts, ['!ajuda despesa']);
 });
 
+test('ignora corpos de ajuda enviados pelo próprio bot mesmo com sintaxe de comando', async () => {
+  let routedCount = 0;
+  const handler = createMessageHandler({
+    router: {
+      async route() {
+        routedCount += 1;
+        return null;
+      },
+    },
+    ownerWhatsAppId: OWNER,
+    getAuthenticatedAccountIds: () => [OWNER],
+  });
+
+  for (const body of [
+    '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.',
+    '!ganho <valor> <data> <descrição>\nRegistra um ganho financeiro.',
+    '!resumo [MM/AAAA] [ganho|despesa|saldo]\nMostra os totais financeiros.',
+    '!ajuda [comando]\nLista os comandos ou mostra detalhes.',
+  ]) {
+    await handler({
+      fromMe: true,
+      from: OWNER,
+      to: OWNER,
+      body,
+    });
+  }
+
+  assert.equal(routedCount, 0);
+});
+
 test('não envia resposta quando o roteador retorna null', async () => {
   const { handler, message, replies } = createContext({
     routerResponse: null,

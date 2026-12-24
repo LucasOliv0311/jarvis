@@ -6,7 +6,9 @@ import {
 } from '../../src/whatsapp/access-policy.js';
 
 const OWNER = '5511999999999@c.us';
+const OWNER_LID = '60060940107990@lid';
 const OTHER = '5511888888888@c.us';
+const OTHER_LID = '275604343631999@lid';
 
 function createMessage(overrides = {}) {
   return {
@@ -31,12 +33,44 @@ test('permite o dono na conversa consigo mesmo por padrão', () => {
 
   assert.equal(
     isMessageAuthorized({
+      message: createMessage({
+        fromMe: true,
+        from: OWNER,
+        to: OWNER_LID,
+        author: OWNER_LID,
+      }),
+      commandName: 'despesa',
+      ownerWhatsAppId: OWNER,
+      authenticatedAccountIds: [OWNER, OWNER_LID],
+    }),
+    true,
+  );
+
+  assert.equal(
+    isMessageAuthorized({
       message: { fromMe: false, from: OWNER, to: OWNER },
       commandName: 'despesa',
       ownerWhatsAppId: OWNER,
       authenticatedAccountId: OWNER,
     }),
     true,
+  );
+});
+
+test('rejeita destinatário LID de outra conta', () => {
+  assert.equal(
+    isMessageAuthorized({
+      message: createMessage({
+        fromMe: true,
+        from: OWNER,
+        to: OTHER_LID,
+        author: OTHER_LID,
+      }),
+      commandName: 'despesa',
+      ownerWhatsAppId: OWNER,
+      authenticatedAccountIds: [OWNER, OWNER_LID],
+    }),
+    false,
   );
 });
 

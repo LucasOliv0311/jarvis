@@ -12,33 +12,45 @@ export function resolveAccessPolicy(commandName, accessPolicies = {}) {
   };
 }
 
+function normalizeAccountIds(accountIds) {
+  const values = Array.isArray(accountIds) ? accountIds : [accountIds];
+  return new Set(
+    values.filter((id) => typeof id === 'string' && id.length > 0),
+  );
+}
+
 export function isMessageAuthorized({
   message,
   commandName = '',
   ownerWhatsAppId,
   authenticatedAccountId,
+  authenticatedAccountIds,
   accessPolicies = {},
 }) {
-  if (!message || !ownerWhatsAppId || !authenticatedAccountId) {
+  if (!message || !ownerWhatsAppId) {
     return false;
   }
 
-  if (authenticatedAccountId !== ownerWhatsAppId) {
+  const ownAccountIds = normalizeAccountIds(
+    authenticatedAccountIds ?? authenticatedAccountId,
+  );
+
+  if (ownAccountIds.size === 0 || !ownAccountIds.has(ownerWhatsAppId)) {
     return false;
   }
 
   const policy = resolveAccessPolicy(commandName, accessPolicies);
   const fromMe = Boolean(message.fromMe);
   const senderId = fromMe
-    ? authenticatedAccountId
+    ? ownerWhatsAppId
     : message.author || message.from;
   const chatId = fromMe ? message.to : message.from;
 
-  if (policy.ownerOnly && senderId !== ownerWhatsAppId) {
+  if (policy.ownerOnly && !ownAccountIds.has(senderId)) {
     return false;
   }
 
-  if (policy.selfChatOnly && chatId !== ownerWhatsAppId) {
+  if (policy.selfChatOnly && !ownAccountIds.has(chatId)) {
     return false;
   }
 

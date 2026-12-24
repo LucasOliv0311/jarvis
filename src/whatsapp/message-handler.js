@@ -5,6 +5,7 @@ export function createMessageHandler({
   router,
   ownerWhatsAppId,
   getAuthenticatedAccountId,
+  getAuthenticatedAccountIds,
   accessPolicies = {},
 }) {
   return async function handleMessage(message) {
@@ -15,13 +16,19 @@ export function createMessageHandler({
     }
 
     let authenticatedAccountId = null;
+    let authenticatedAccountIds = null;
     try {
       authenticatedAccountId =
         typeof getAuthenticatedAccountId === 'function'
           ? getAuthenticatedAccountId()
           : getAuthenticatedAccountId;
+      authenticatedAccountIds =
+        typeof getAuthenticatedAccountIds === 'function'
+          ? getAuthenticatedAccountIds()
+          : getAuthenticatedAccountIds;
     } catch {
       authenticatedAccountId = null;
+      authenticatedAccountIds = null;
     }
 
     if (
@@ -30,6 +37,7 @@ export function createMessageHandler({
         commandName: command.name,
         ownerWhatsAppId,
         authenticatedAccountId,
+        authenticatedAccountIds,
         accessPolicies,
       })
     ) {

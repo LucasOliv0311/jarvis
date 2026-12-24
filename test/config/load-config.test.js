@@ -25,6 +25,7 @@ test('carrega configuração válida', () => {
     ownerWhatsAppId: '5511999999999@c.us',
     botTimezone: 'America/Sao_Paulo',
     whatsappSessionPath: '.sessao-teste',
+    whatsappHeadless: true,
   });
 });
 
@@ -58,6 +59,15 @@ test('falha fechado quando OWNER_WHATSAPP_ID está ausente ou inválido', () => 
   }
 });
 
+test('habilita Chrome visível quando WHATSAPP_HEADLESS=false', () => {
+  const config = loadConfig({
+    ...validEnv,
+    WHATSAPP_HEADLESS: 'false',
+  });
+
+  assert.equal(config.whatsappHeadless, false);
+});
+
 test('aplica padrões quando configurações opcionais estão ausentes', () => {
   const config = loadConfig({
     OWNER_WHATSAPP_ID: '5511999999999@c.us',
@@ -71,6 +81,7 @@ test('aplica padrões quando configurações opcionais estão ausentes', () => {
     database: 'jarvis',
   });
   assert.equal(config.whatsappSessionPath, '.wwebjs_auth');
+  assert.equal(config.whatsappHeadless, true);
   assert.ok(config.botTimezone);
   assert.doesNotThrow(
     () => new Intl.DateTimeFormat('en-US', { timeZone: config.botTimezone }),

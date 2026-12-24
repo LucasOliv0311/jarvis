@@ -26,7 +26,7 @@
 - [x] 4.2 Implementar o cliente `whatsapp-web.js` com sessão persistente local, exibição de QR quando necessário e registro do listener de mensagens; verificar que o processo inicia, gera sessão local e não versiona os arquivos de sessão.
 - [x] 4.3 Implementar a política de acesso e o filtro de conversa própria antes da execução dos handlers, aplicando o padrão restrito ao dono e exceções explícitas por comando, e ignorando silenciosamente remetentes não permitidos; verificar com testes unitários para comandos permitidos, mensagens de terceiros e mensagens fora da conversa consigo mesmo.
 - [x] 4.4 Conectar inicialização do PostgreSQL, migrações, cliente WhatsApp, roteamento de comandos e encerramento gracioso em `src/index.js`; verificar com `npm start` em ambiente de teste que o bot inicializa e processa o comando de registro de despesa de ponta a ponta.
-- [ ] 4.5 Documentar no `README.md` o fluxo de autenticação por QR, execução local e pré-requisitos; verificar que um novo ambiente consegue seguir as instruções até o bot ficar pronto.
+- [x] 4.5 Documentar no `README.md` o fluxo de autenticação por QR, execução local e pré-requisitos; verificar que um novo ambiente consegue seguir as instruções até o bot ficar pronto.
 
 ## 5. Segundo comando: registro de ganho
 
@@ -35,7 +35,7 @@
 ## 6. Verificação de integração
 
 - [x] 6.1 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
-- [ ] 6.2 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: registro válido de despesa e ganho, erro para comando inválido, resposta para comando desconhecido, silêncio para mensagem de outro remetente e persistência após reinício.
+- [x] 6.2 Executar o bot autenticado na conta pessoal e verificar na conversa consigo mesmo: registro válido de despesa e ganho, erro para comando inválido, resposta para comando desconhecido, silêncio para mensagem de outro remetente e persistência após reinício.
 - [x] 6.3 Executar `openspec validate add-finance-bot-mvp --strict` e verificar que a mudança é válida sem erros ou avisos.
 
 ## Workflow follow-up

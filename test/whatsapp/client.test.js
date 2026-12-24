@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createWhatsAppClient } from '../../src/whatsapp/client.js';
+import {
+  createWhatsAppClient,
+  resolveAuthenticatedAccountIds,
+} from '../../src/whatsapp/client.js';
 
 function createFakeClientClass() {
   const instances = [];
@@ -47,6 +50,7 @@ test('configura cliente com sessão persistente e flags de execução', () => {
 
   const client = createWhatsAppClient({
     sessionPath: '.sessao-teste',
+    headless: false,
     ClientClass: FakeClient,
     AuthStrategyClass: FakeAuth,
     logger: { log() {}, error() {} },
@@ -54,7 +58,7 @@ test('configura cliente com sessão persistente e flags de execução', () => {
 
   assert.equal(client, instances[0]);
   assert.deepEqual(authOptions, { dataPath: '.sessao-teste' });
-  assert.equal(client.options.puppeteer.headless, true);
+  assert.equal(client.options.puppeteer.headless, false);
   assert.ok(client.options.puppeteer.args.includes('--no-sandbox'));
   assert.ok(client.options.puppeteer.args.includes('--disable-setuid-sandbox'));
 });
@@ -147,6 +151,56 @@ test('registra listener de mensagens no evento message_create e trata erro assí
 
   assert.equal(errors.length, 1);
   assert.match(errors[0], /falha no processamento/);
+});
+
+test('resolve os identificadores PN e LID da conta autenticada', async () => {
+  const client = {
+    info: { wid: { _serialized: '5511999999999@c.us' } },
+    pupPage: {
+      async evaluate() {
+        return ['5511999999999@c.us', '60060940107990@lid'];
+      },
+    },
+  };
+
+  const ids = await resolveAuthenticatedAccountIds(client);
+
+  assert.deepEqual(ids, ['5511999999999@c.us', '60060940107990@lid']);
+});
+
+test('inclui o PN configurado mesmo quando o cliente interno expõe apenas o LID', async () => {
+  const client = {
+    info: { wid: { $1: '60060940107990@lid' } },
+    pupPage: {
+      async evaluate(_fn, ownerId) {
+        return ownerId === '5511932076893@c.us'
+          ? ['60060940107990@lid']
+          : [];
+      },
+    },
+  };
+
+  const ids = await resolveAuthenticatedAccountIds(
+    client,
+    '5511932076893@c.us',
+  );
+
+  assert.deepEqual(ids, ['60060940107990@lid', '5511932076893@c.us']);
+});
+
+test('mantém o identificador principal quando o navegador não expõe aliases', async () => {
+  const client = {
+    info: { wid: { $1: '5511999999999@c.us' } },
+    pupPage: {
+      async evaluate() {
+        throw new Error('indisponível');
+      },
+    },
+  };
+
+  const ids = await resolveAuthenticatedAccountIds(client);
+
+  assert.deepEqual(ids, ['5511999999999@c.us']);
 });
 
 test('expõe initialize e destroy do cliente', async () => {

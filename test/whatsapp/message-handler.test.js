@@ -9,6 +9,7 @@ function createContext({
   messageOverrides = {},
   accessPolicies = {},
   authenticatedAccountId = OWNER,
+  authenticatedAccountIds = [OWNER],
   routerResponse = 'Resposta do comando',
 } = {}) {
   const routedTexts = [];
@@ -33,6 +34,7 @@ function createContext({
     router,
     ownerWhatsAppId: OWNER,
     getAuthenticatedAccountId: () => authenticatedAccountId,
+    getAuthenticatedAccountIds: () => authenticatedAccountIds,
     accessPolicies,
   });
 
@@ -41,6 +43,24 @@ function createContext({
 
 test('processa comando do dono na conversa consigo mesmo e responde na mesma conversa', async () => {
   const { handler, message, routedTexts, replies } = createContext();
+
+  await handler(message);
+
+  assert.deepEqual(routedTexts, ['!despesa 20 23/12/2026 açaí']);
+  assert.deepEqual(replies, ['Resposta do comando']);
+});
+
+test('processa comando na conversa consigo mesmo identificada por LID', async () => {
+  const OWNER_LID = '60060940107990@lid';
+  const { handler, message, routedTexts, replies } = createContext({
+    authenticatedAccountIds: [OWNER, OWNER_LID],
+    messageOverrides: {
+      fromMe: true,
+      from: OWNER,
+      to: OWNER_LID,
+      author: OWNER_LID,
+    },
+  });
 
   await handler(message);
 
@@ -92,6 +112,7 @@ test('ignora mensagens comuns sem acionar o roteador', async () => {
 test('não aciona o roteador quando a conta autenticada não corresponde ao dono', async () => {
   const { handler, message, routedTexts, replies } = createContext({
     authenticatedAccountId: OTHER,
+    authenticatedAccountIds: [OTHER],
   });
 
   await handler(message);

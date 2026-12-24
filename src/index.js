@@ -6,15 +6,20 @@ import { runMigrations } from './db/migrate.js';
 import { createFinanceCommandRegistry } from './commands/finance-registry.js';
 import { createCommandRouter } from './commands/router.js';
 import { createMessageHandler } from './whatsapp/message-handler.js';
-import { createWhatsAppClient } from './whatsapp/client.js';
+import {
+  createWhatsAppClient,
+  resolveAuthenticatedAccountIds,
+} from './whatsapp/client.js';
 
 export function createApp({
   config,
   logger = console,
   pool = createPool(config.db),
   createWhatsAppClientFn = createWhatsAppClient,
+  resolveAuthenticatedAccountIdsFn = resolveAuthenticatedAccountIds,
 }) {
   let client = null;
+  let authenticatedAccountIds = [];
   const registry = createFinanceCommandRegistry({
     pool,
     timeZone: config.botTimezone,
@@ -24,25 +29,15 @@ export function createApp({
   const handleMessage = createMessageHandler({
     router,
     ownerWhatsAppId: config.ownerWhatsAppId,
-    getAuthenticatedAccountId: () => client?.info?.wid?._serialized ?? null,
+    getAuthenticatedAccountIds: () => authenticatedAccountIds,
   });
 
   client = createWhatsAppClientFn({
     sessionPath: config.whatsappSessionPath,
+    headless: config.whatsappHeadless,
     onMessage: handleMessage,
     logger,
   });
-
-  if (typeof client.on === 'function') {
-    client.on('ready', () => {
-      const authenticatedAccountId = client.info?.wid?._serialized ?? null;
-      if (authenticatedAccountId !== config.ownerWhatsAppId) {
-        logger.error(
-          'Conta autenticada do WhatsApp não corresponde a OWNER_WHATSAPP_ID; comandos serão ignorados.',
-        );
-      }
-    });
-  }
 
   let stopped = false;
 
@@ -69,13 +64,31 @@ export function createApp({
     try {
       await runMigrations(pool, { logger });
       await client.initialize();
+      authenticatedAccountIds = await resolveAuthenticatedAccountIdsFn(
+        client,
+        config.ownerWhatsAppId,
+      );
+      if (!authenticatedAccountIds.includes(config.ownerWhatsAppId)) {
+        logger.error(
+          'Conta autenticada do WhatsApp não corresponde a OWNER_WHATSAPP_ID; comandos serão ignorados.',
+        );
+      }
     } catch (error) {
       await stop();
       throw error;
     }
   }
 
-  return { start, stop, client, pool, router, registry, handleMessage };
+  return {
+    start,
+    stop,
+    client,
+    pool,
+    router,
+    registry,
+    handleMessage,
+    getAuthenticatedAccountIds: () => authenticatedAccountIds,
+  };
 }
 
 async function main() {

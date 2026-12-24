@@ -58,5 +58,6 @@ export function loadConfig(env = process.env) {
     ownerWhatsAppId: parseOwnerWhatsAppId(env.OWNER_WHATSAPP_ID),
     botTimezone: parseBotTimezone(env.BOT_TIMEZONE),
     whatsappSessionPath: env.WHATSAPP_SESSION_PATH?.trim() || '.wwebjs_auth',
+    whatsappHeadless: !/^false$/i.test(env.WHATSAPP_HEADLESS?.trim() ?? 'true'),
   };
 }

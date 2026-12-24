@@ -66,6 +66,10 @@ test('inicializa migrações, WhatsApp e processa despesa de ponta a ponta', asy
       pool,
       logger,
       createWhatsAppClientFn: factory,
+      resolveAuthenticatedAccountIdsFn: async (_client, ownerId) => [
+        ownerId,
+        '60060940107990@lid',
+      ],
     });
 
     await app.start();
@@ -88,7 +92,8 @@ test('inicializa migrações, WhatsApp e processa despesa de ponta a ponta', asy
     await state.client.emitMessage({
       fromMe: true,
       from: OWNER,
-      to: OWNER,
+      to: '60060940107990@lid',
+      author: '60060940107990@lid',
       body: '!despesa 20,5 23/12/2026 açaí com granola',
       async reply(response) {
         replies.push(response);

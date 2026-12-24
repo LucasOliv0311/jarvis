@@ -101,3 +101,27 @@ export function formatHelpCommandNotFoundResponse(commandName) {
 export function formatHelpArgumentsErrorResponse() {
   return 'Erro: argumentos inválidos. Use !ajuda [comando].';
 }
+
+export function formatReminderCreatedResponse({ id, date, time, message }) {
+  return `Lembrete criado #${id} para ${date} às ${time} - ${message}.`;
+}
+
+export function formatReminderInvalidDateResponse() {
+  return 'Erro: data inválida. Use DD/MM ou DD/MM/AAAA.';
+}
+
+export function formatReminderInvalidTimeResponse() {
+  return 'Erro: hora inválida. Use HH:MM.';
+}
+
+export function formatReminderMissingMessageResponse() {
+  return 'Erro: informe a mensagem do lembrete.';
+}
+
+export function formatReminderPastScheduleResponse() {
+  return 'Erro: o lembrete precisa ser agendado para uma data/hora futura.';
+}
+
+export function formatReminderInvalidArgumentsResponse() {
+  return 'Erro: argumentos inválidos. Use !lembrete <DD/MM|DD/MM/AAAA> [HH:MM] <mensagem>.';
+}

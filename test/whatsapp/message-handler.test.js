@@ -140,6 +140,38 @@ test('respeita exceção explícita de acesso por comando', async () => {
   assert.deepEqual(replies, ['Resposta do comando']);
 });
 
+test('aplica a política owner-only ao comando ajuda', async () => {
+  const OWNER_LID = '60060940107990@lid';
+  const { handler, message, routedTexts, replies } = createContext({
+    authenticatedAccountIds: [OWNER, OWNER_LID],
+    messageOverrides: {
+      fromMe: true,
+      from: OWNER,
+      to: OWNER_LID,
+      author: OWNER_LID,
+      body: '!ajuda despesa',
+    },
+  });
+
+  await handler(message);
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+  assert.deepEqual(replies, ['Resposta do comando']);
+
+  const thirdParty = createContext({
+    messageOverrides: {
+      fromMe: false,
+      from: OTHER,
+      to: OWNER,
+      author: OTHER,
+      body: '!ajuda',
+    },
+  });
+  await thirdParty.handler(thirdParty.message);
+  assert.deepEqual(thirdParty.routedTexts, []);
+  assert.deepEqual(thirdParty.replies, []);
+});
+
 test('não envia resposta quando o roteador retorna null', async () => {
   const { handler, message, replies } = createContext({
     routerResponse: null,

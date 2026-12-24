@@ -8,9 +8,9 @@
 
 ## 2. Handler e registro do comando
 
-- [ ] 2.1 Implementar o handler `ajuda` no módulo de comandos, rejeitando mais de um argumento; verificar com testes unitários ajuda geral, detalhe válido e argumentos extras.
-- [ ] 2.2 Registrar `ajuda` no registry financeiro e testar o roteamento completo; verificar com testes unitários e de integração que o router encaminha a ajuda corretamente.
-- [ ] 2.3 Confirmar que o handler mantém a política owner-only na conversa consigo mesmo; verificar com testes unitários para dono válido, terceiro e outra conversa.
+- [x] 2.1 Implementar o handler `ajuda` no módulo de comandos, rejeitando mais de um argumento; verificar com testes unitários ajuda geral, detalhe válido e argumentos extras.
+- [x] 2.2 Registrar `ajuda` no registry financeiro e testar o roteamento completo; verificar com testes unitários e de integração que o router encaminha a ajuda corretamente.
+- [x] 2.3 Confirmar que o handler mantém a política owner-only na conversa consigo mesmo; verificar com testes unitários para dono válido, terceiro e outra conversa.
 
 ## 3. Documentação e verificações
 

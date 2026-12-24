@@ -72,6 +72,10 @@ test('valida período MM/AAAA e meses inexistentes', () => {
     ok: true,
     period: { month: 1, year: 2026 },
   });
+  assert.deepEqual(validateSummaryPeriod('01/2025'), {
+    ok: true,
+    period: { month: 1, year: 2025 },
+  });
 
   for (const period of ['13/2026', '00/2026', '12/0000', 'dezembro/2026', '12/26']) {
     assert.deepEqual(validateSummaryPeriod(period), {

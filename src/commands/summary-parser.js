@@ -40,7 +40,7 @@ export function validateSummaryPeriod(rawPeriod) {
     return { ok: false, error: 'INVALID_PERIOD' };
   }
 
-  const match = /^([1-9]|1[0-2])\/([1-9]\d{3})$/.exec(rawPeriod);
+  const match = /^([1-9]|0[1-9]|1[0-2])\/([1-9]\d{3})$/.exec(rawPeriod);
   if (!match) {
     return { ok: false, error: 'INVALID_PERIOD' };
   }
@@ -80,7 +80,7 @@ export function resolveSummaryPeriod(rawPeriod, { now = new Date(), timeZone } =
     return year && month ? { year: Number(year), month: Number(month) } : null;
   }
 
-  const match = /^([0]?[1-9]|1[0-2])\/([1-9]\d{3})$/.exec(rawPeriod);
+  const match = /^([1-9]|0[1-9]|1[0-2])\/([1-9]\d{3})$/.exec(rawPeriod);
   if (!match) {
     return null;
   }

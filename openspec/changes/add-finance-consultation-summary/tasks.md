@@ -8,7 +8,7 @@
 
 ## 2. Consulta agregada PostgreSQL
 
-- [ ] 2.1 Implementar operação de agregação mensal no módulo financeiro do PostgreSQL, consultando ganhos, despesas e saldo por intervalo inclusivo do mês; verificar com teste de integração que os totais são calculados corretamente sem ponto flutuante.
+- [x] 2.1 Implementar operação de agregação mensal no módulo financeiro do PostgreSQL, consultando ganhos, despesas e saldo por intervalo inclusivo do mês; verificar com teste de integração que os totais são calculados corretamente sem ponto flutuante.
 - [ ] 2.2 Cobrir o período sem registros e meses parciais com dados mistos no mesmo banco; verificar por testes de integração que ausências retornam zero e os registros fora do período são ignorados.
 - [ ] 2.3 Implementar falha segura da consulta e resposta genérica ao usuário sem vazamento de detalhes financeiros; verificar com testes unitários e de integração simulando erro do banco.
 

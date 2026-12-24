@@ -8,8 +8,27 @@ export function createMessageHandler({
   getAuthenticatedAccountIds,
   accessPolicies = {},
 }) {
+  let botReplyIds = new Set();
+
   return async function handleMessage(message) {
     const text = message?.body;
+
+    if (message?.fromMe) {
+      const messageId = message?.id?._serialized ?? message?.id?.$1 ?? null;
+      if (messageId && botReplyIds.has(messageId)) {
+        botReplyIds.delete(messageId);
+        return;
+      }
+
+      if (typeof text === 'string' && text.includes('\n') && !text.trim().startsWith('!')) {
+        return;
+      }
+
+      if (typeof text === 'string' && !text.trim().startsWith('!') && text.trim()) {
+        return;
+      }
+    }
+
     const command = parseCommand(text);
     if (!command) {
       return;
@@ -46,7 +65,11 @@ export function createMessageHandler({
 
     const response = await router.route(text);
     if (response) {
-      await message.reply(response);
+      const replyResult = await message.reply(response);
+      const replyId = replyResult?.id?._serialized ?? replyResult?.id?.$1 ?? null;
+      if (replyId) {
+        botReplyIds.add(replyId);
+      }
     }
   };
 }

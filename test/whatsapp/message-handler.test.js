@@ -172,6 +172,46 @@ test('aplica a política owner-only ao comando ajuda', async () => {
   assert.deepEqual(thirdParty.replies, []);
 });
 
+test('não processa respostas do próprio bot como novos comandos', async () => {
+  const sent = [];
+  const routedTexts = [];
+  const router = {
+    async route(text) {
+      routedTexts.push(text);
+      return '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.';
+    },
+  };
+  const handler = createMessageHandler({
+    router,
+    ownerWhatsAppId: OWNER,
+    getAuthenticatedAccountIds: () => [OWNER],
+  });
+
+  await handler({
+    fromMe: true,
+    from: OWNER,
+    to: OWNER,
+    body: '!ajuda despesa',
+    async reply(response) {
+      sent.push(response);
+      return { id: { _serialized: 'reply-id' } };
+    },
+  });
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+  assert.deepEqual(sent, ['!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.']);
+
+  await handler({
+    fromMe: true,
+    from: OWNER,
+    to: OWNER,
+    id: { _serialized: 'reply-id' },
+    body: '!despesa <valor> <data> <descrição>\nRegistra uma despesa financeira.',
+  });
+
+  assert.deepEqual(routedTexts, ['!ajuda despesa']);
+});
+
 test('não envia resposta quando o roteador retorna null', async () => {
   const { handler, message, replies } = createContext({
     routerResponse: null,

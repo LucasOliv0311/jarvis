@@ -8,11 +8,15 @@ test('aplica migrações uma vez e não reaplica em execuções seguintes', asyn
   const silentLogger = { log() {} };
 
   try {
+    await pool.query('DROP TABLE IF EXISTS scheduled_reminders');
     await pool.query('DROP TABLE IF EXISTS financial_records');
     await pool.query('DROP TABLE IF EXISTS schema_migrations');
 
     const firstRun = await runMigrations(pool, { logger: silentLogger });
-    assert.deepEqual(firstRun, ['001_create_financial_records.sql']);
+    assert.deepEqual(firstRun, [
+      '001_create_financial_records.sql',
+      '002_create_scheduled_reminders.sql',
+    ]);
 
     const secondRun = await runMigrations(pool, { logger: silentLogger });
     assert.deepEqual(secondRun, []);
@@ -20,7 +24,10 @@ test('aplica migrações uma vez e não reaplica em execuções seguintes', asyn
     const applied = await pool.query('SELECT name FROM schema_migrations ORDER BY name');
     assert.deepEqual(
       applied.rows.map((row) => row.name),
-      ['001_create_financial_records.sql'],
+      [
+        '001_create_financial_records.sql',
+        '002_create_scheduled_reminders.sql',
+      ],
     );
 
     const table = await pool.query(

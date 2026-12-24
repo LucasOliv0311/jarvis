@@ -28,6 +28,9 @@ export function createTestPool() {
 }
 
 export async function prepareTestDatabase(pool) {
+  await pool.query('DROP TABLE IF EXISTS scheduled_reminders');
+  await pool.query('DROP TABLE IF EXISTS financial_records');
+  await pool.query('DROP TABLE IF EXISTS schema_migrations');
   await runMigrations(pool, { logger: { log() {} } });
   await pool.query('TRUNCATE TABLE scheduled_reminders, financial_records RESTART IDENTITY CASCADE');
 }

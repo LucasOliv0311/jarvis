@@ -6,6 +6,9 @@ test('migração cria tabela de lembretes com estados e índices', async () => {
   const pool = createTestPool();
 
   try {
+    await pool.query('DROP TABLE IF EXISTS scheduled_reminders');
+    await pool.query('DROP TABLE IF EXISTS financial_records');
+    await pool.query('DROP TABLE IF EXISTS schema_migrations');
     await prepareTestDatabase(pool);
 
     const columns = await pool.query(`

@@ -30,8 +30,8 @@
 
 ## 5. Verificação de integração
 
-- [ ] 5.1 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
-- [ ] 5.2 Executar `openspec validate add-scheduled-reminders --strict` e verificar que a change é válida sem erros ou avisos.
+- [x] 5.1 Executar `npm test` e verificar que todos os testes unitários e de integração passam.
+- [x] 5.2 Executar `openspec validate add-scheduled-reminders --strict` e verificar que a change é válida sem erros ou avisos.
 - [ ] 5.3 Executar smoke manual autenticado: criar lembrete sem hora, criar com hora, listar, cancelar, confirmar entrega no horário e confirmar ausência de duplicidade após reinício.
 
 ## Workflow follow-up
